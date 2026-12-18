@@ -94,7 +94,9 @@ MBCDS <-
                                                  max=Threshold_Pr)
     #=========================================================================================
     Ncol<-ncol(o.h)
-    Nrow<-nrow(o.h)
+    Nrow.o<-nrow(o.h)
+    Nrow.f<-nrow(m.f)
+    Nrow.h<-nrow(m.h)
     #View(Data)
     Rank_o.h<-sapply(1:ncol(o.h),function(x) {rank(o.h[,x])})
     Rank_m.h<-sapply(1:ncol(m.h),function(x) {rank(m.h[,x])})
@@ -103,13 +105,13 @@ MBCDS <-
     #----------------------------------
     # van der Waerden scores
     #----------------------------------
-    p<-Rank_o.h/(Nrow+1)
+    p<-Rank_o.h/(Nrow.o+1)
     W_o.h<-qnorm(p,0,1)
 
-    p<-Rank_m.h/(Nrow+1)
+    p<-Rank_m.h/(Nrow.h+1)
     W_m.h<-qnorm(p,0,1)
 
-    p<-Rank_m.f/(Nrow+1)
+    p<-Rank_m.f/(Nrow.f+1)
     W_m.f<-qnorm(p,0,1)
 
     #==============================================
